@@ -1,6 +1,18 @@
-@MatchingService.Api_HostAddress = http://localhost:5223
+@MatchingService.Api_HostAddress = http://localhost:8001
 
-GET {{MatchingService.Api_HostAddress}}/weatherforecast/
+GET {{MatchingService.Api_HostAddress}}/health
 Accept: application/json
 
 ###
+
+POST {{MatchingService.Api_HostAddress}}/similarity
+Content-Type: application/json
+
+{
+  "sentence": "The sun is hot",
+  "sentences": [
+    "The moon is cold",
+    "A star is very hot",
+    "I like pizza"
+  ]
+}
